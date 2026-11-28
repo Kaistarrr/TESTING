@@ -1,0 +1,5 @@
+*.o
+agrawal/psp2
+covering/ls2
+__pycache__/
+covering/best_*.txt
