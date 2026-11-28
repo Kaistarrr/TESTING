@@ -40,7 +40,7 @@
 **验证。**
 - 第 1 轮（`tree/formulas.py`）：n ≤ 17 的全部 834 个段序列，加 400 个随机长段序列（段长到 40）。
 - 第 2 轮：用一套完全独立的代码重新验证（`tree/verify2.py`、`tree/verify2b.py`），包括 n ≤ 15 的穷举和 250 个随机段序列。
-- 第 2 轮最初报出 43 个不一致，查明是验证代码的随机树形抽样漏掉了星形 K₁,₇。改为穷举全部 Prüfer 序列后，结果为 0 个不一致。
+- 第 2 轮最初报出 43 个不一致，查明是验证代码的随机树形抽样漏掉了星形 K₁,₇。改为穷举全部 Prüfer 序列后（`verify2b.py`），结果为 0 个不一致；那段有 bug 的抽样代码已从 `verify2.py` 中删除。
 
 **新颖性低。** π_min 公式由 Damnjanović 的星形树传递数公式（[arXiv:2311.14259](https://arxiv.org/abs/2311.14259)）加上一步最小化直接得到。ρ_max 公式是对论文的 R(D) 逐段求和。我在 arXiv 和网络上都没有查到它们被明确写出，但 Peng–Zhou 2021、Cheng–Lin–Zhou 2021 这些文献我没能读到全文，所以不能保证前人没写过。
 
@@ -56,7 +56,7 @@
 - 星形树唯一使 proximity 最小；
 - R(D) 唯一使 remoteness 最大；
 
-以上两条对 n ≤ 16 的全部 611 个段序列都成立。第 4 节定理的代数推导也正确。
+以上两条对 n = 4–16 的全部 612 个段序列都成立。第 4 节定理的代数推导也正确。
 
 ## 4. arXiv:2611.01282 的审计（未发现错误）
 
@@ -74,7 +74,7 @@
 (cd agrawal && gcc -O3 -o psp2 psp2.c && python3 check.py && python3 run.py psp2_below_1e10.txt)
 
 # 树：公式的两轮验证、定理审计
-(cd tree && python3 verify2.py && python3 verify2b.py && python3 audit.py 5 14)
+(cd tree && python3 verify2.py && python3 verify2b.py && python3 audit.py 4 14)
 
 # 覆盖：先在已知可行实例上标定，再试目标
 (cd covering && gcc -O3 -march=native -o ls2 ls2.c && ./ls2 20160 8 21 90 > c.txt && python3 verify.py c.txt 8 20160)

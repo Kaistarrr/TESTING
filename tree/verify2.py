@@ -60,35 +60,7 @@ if __name__ == "__main__":
         a, b = check_family(nx.nonisomorphic_trees(n), f"A exhaustive n={n}")
         assert b == 0; tot += a
     print("Part A total sequences:", tot)
-    # Part B: for random D (k up to 7, long segments), generate EVERY D-tree from its own
-    # series-reduced shapes (built from random Pruefer sequences, deduplicated up to isomorphism)
-    random.seed(20261128)
-    def reduced_shapes(k, tries=4000):
-        reps = []
-        for _ in range(tries):
-            T = nx.from_prufer_sequence([random.randrange(k + 1) for _ in range(k - 1)]) if k >= 2 else nx.path_graph(2)
-            if any(d == 2 for _, d in T.degree()): continue
-            if not any(nx.is_isomorphic(T, R) for R in reps): reps.append(T)
-        return reps
-    sh = {k: reduced_shapes(k) for k in range(3, 8)}
-    print("series-reduced shapes found (expect 1,2,2,4,5 for k=3..7):", {k: len(v) for k, v in sh.items()})
-    cnt = bad = 0
-    for trial in range(250):
-        k = random.choice([3, 4, 5, 6, 7])
-        D = sorted((random.randint(1, 3) if random.random() < 0.5 else random.randint(1, 35)) for _ in range(k))
-        if k == 7: D = [D[0]] * 3 + D[3:]            # keep permutations manageable
-        trees = []
-        for S in sh[k]:
-            E = list(S.edges())
-            for perm in set(itertools.permutations(D)):
-                G = nx.Graph(); nxt = k + 1
-                for (u, v), L in zip(E, perm):
-                    nodes = [u] + list(range(nxt, nxt + L - 1)) + [v]; nxt += L - 1
-                    nx.add_path(G, nodes)
-                trees.append(G)
-        best_lo = min(extremes(G)[0] for G in trees); best_hi = max(extremes(G)[1] for G in trees)
-        assert all(seg_seq(G) == tuple(sorted(D, reverse=True)) for G in trees[:3])
-        cnt += 1
-        if best_lo != PI(D) or best_hi != RHO(D):
-            bad += 1; print("MISMATCH", D, best_lo, PI(D), best_hi, RHO(D))
-    print(f"Part B: {cnt} random D (k<=7, segments up to 35), mismatches: {bad}")
+    # Part B (random long-segment sequences) lives in verify2b.py, which enumerates every
+    # series-reduced shape from all Pruefer sequences. An earlier random-sampling version of
+    # Part B in this file missed the star K_{1,7} and reported false mismatches; it was removed.
+    print("Part B: run verify2b.py")
