@@ -1,4 +1,4 @@
-# TESTING
+# arxiv-conjecture-checks
 
 Computer checks of recent arXiv conjectures (Nov 2026), done with exact integer and rational arithmetic and AI-assisted coding.
 
