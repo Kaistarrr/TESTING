@@ -16,14 +16,17 @@
 | 猜想 | 搜索范围 | 结果 |
 |---|---|---|
 | 定底数 Agrawal 型素性检验（[arXiv:2611.02280](https://arxiv.org/abs/2611.02280)） | 10¹⁰ 以下全部 14884 个以 2 为底的伪素数；另有 196 个合数梅森数、137 个 Cipolla 数、9 个合数费马数、2495 个 Chernick 型 Carmichael 数 | 无反例 |
-| 树的 remoteness 猜想（[arXiv:2611.27685](https://arxiv.org/abs/2611.27685)） | 19 个顶点以内的全部树（513,827 棵）；另有 12,882 个定向构造的段序列（k=7、8） | 无反例 |
+| 树的 remoteness 猜想（[arXiv:2611.27685](https://arxiv.org/abs/2611.27685)） | 4–19 个顶点的全部树（522,956 棵）；另有 12,882 个定向构造的段序列（k=7、8） | 无反例 |
 | L_min(8)=20160（[arXiv:2611.01282](https://arxiv.org/abs/2611.01282)） | 两个未决值 L=10080 和 15120，每个约 1 小时 CPU | 未找到覆盖，最好分别剩 86 和 74 个点 |
 | L_min(9)=75600（同上） | 75600 以下全部 105 个候选 LCM，每个 60 秒 | 未找到覆盖 |
 
-**标定。** 覆盖搜索器在已知可行的实例上 22/22 全部成功：
-- m=7、L=10080：8/8，最慢 2.3 秒；
-- m=8、L=20160：8/8，最慢 36 秒；
+**标定。** 用默认参数（禁忌长度 10、平滑概率 0.05），覆盖搜索器在已知可行的实例上 22/22 全部成功：
+- m=6、L=5040：1/1；
+- m=7、L=10080：9/9，最慢 2.3 秒；
+- m=8、L=20160：9/9，最慢 36 秒；
 - m=9、L=75600：3/3，最慢 39 秒。
+
+另有 2 次用非默认参数（禁忌长度 10 或 20、平滑概率 0.01）的运行失败：m=7、L=10080 最好剩 14 个点，m=8、L=20160 最好剩 50 个点。这说明参数选择很重要。
 
 **注意。** 局部搜索失败只是旁证，不能证明覆盖不存在。
 
@@ -65,16 +68,17 @@
 ## 复现
 
 ```bash
+# 以下命令都从仓库根目录运行
+
 # 定底数素性猜想
-cd agrawal && gcc -O3 -o psp2 psp2.c && python3 check.py && python3 run.py psp2_below_1e10.txt
+(cd agrawal && gcc -O3 -o psp2 psp2.c && python3 check.py && python3 run.py psp2_below_1e10.txt)
 
 # 树：公式的两轮验证、定理审计
-cd tree && python3 verify2.py && python3 verify2b.py && python3 audit.py 5 14
+(cd tree && python3 verify2.py && python3 verify2b.py && python3 audit.py 5 14)
 
 # 覆盖：先在已知可行实例上标定，再试目标
-cd covering && gcc -O3 -march=native -o ls2 ls2.c
-./ls2 20160 8 21 90 > c.txt && python3 verify.py c.txt 8 20160
-./ls2 15120 8 99 600 > t.txt
+(cd covering && gcc -O3 -march=native -o ls2 ls2.c && ./ls2 20160 8 21 90 > c.txt && python3 verify.py c.txt 8 20160)
+(cd covering && ./ls2 15120 8 99 600 > t.txt)
 ```
 
 `covering/verify_paper_certificates.py` 用来复核作者附带的证书。运行时把论文 ancillary 文件里 `supplementary/` 目录的路径作为参数传入（证书文件本身不随本仓库分发）。
