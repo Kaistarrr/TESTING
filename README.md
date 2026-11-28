@@ -11,3 +11,5 @@ The full report (in Chinese) is in [`REPORT.md`](REPORT.md).
 | `covering/` | Local search for distinct covering systems, an independent verifier, and results (arXiv:2611.01282) |
 
 No counterexamples were found. Three small errors were found in arXiv:2611.27685.
+
+Licensed under the MIT License; see [`LICENSE`](LICENSE).
