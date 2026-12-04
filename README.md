@@ -2,7 +2,7 @@
 
 Computer checks of recent arXiv conjectures (Nov 2026), done with exact integer and rational arithmetic and AI-assisted coding.
 
-The full report (in Chinese) is in [`REPORT.md`](REPORT.md).
+Full report: [English](REPORT_en.md) · [中文](REPORT.md).
 
 | Folder | Contents |
 |---|---|
